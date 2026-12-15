@@ -405,13 +405,6 @@ Top-level corpus file. Canonical list of every registered auditor that may appea
       "promoted_to_active_date": "2026-05-09"
     },
     {
-      "auditor_id": "file_implementation_auditor",
-      "prompt_file": "prompts/file-implementation-auditor-prompt.md",
-      "domain": "per-file TODO completeness + NIAP attestation structure",
-      "status": "active",
-      "promoted_to_active_date": "2026-05-09"
-    },
-    {
       "auditor_id": "reaper-auth",
       "prompt_file": "prompts/reaper-auth-prompt.md",
       "domain": "adversarial audit of authentication and authorization",
