@@ -461,27 +461,6 @@ Top-level corpus file. Canonical list of every registered auditor that may appea
       "promoted_to_active_date": "2026-05-10"
     },
     {
-      "auditor_id": "bundle_coherence_auditor",
-      "prompt_file": "prompts/bundle-coherence-auditor-v0-1-prompt.md",
-      "domain": "post-Reaper bundle coherence + Receipt section integrity",
-      "status": "planned",
-      "planned_since_date": "2026-05-19"
-    },
-    {
-      "auditor_id": "build_integrity_auditor",
-      "prompt_file": "prompts/build-integrity-auditor-v0-1-prompt.md",
-      "domain": "post-Reaper build system completeness + dead code",
-      "status": "planned",
-      "planned_since_date": "2026-05-19"
-    },
-    {
-      "auditor_id": "external_standards_mapping_auditor",
-      "prompt_file": "prompts/external-standards-mapping-auditor-v0-1-prompt.md",
-      "domain": "post-Reaper external standards mapping verification",
-      "status": "planned",
-      "planned_since_date": "2026-05-19"
-    },
-    {
       "auditor_id": "cross_file_consistency_auditor",
       "prompt_file": "prompts/cross-file-consistency-auditor-v0-1-prompt.md",
       "domain": "post-Reaper cross-file contradiction detection",
@@ -563,7 +542,7 @@ Root-level file tracking the whole corpus state.
 2. Read `claim_policy.json`. Cache baseline forbidden lists, regex patterns, enforcement scope, test cases.
 3. Read `auditor_registry.json`. Cache registered auditor IDs and statuses.
 4. Run corpus load validation (§9). Any failure → factory init fails.
-5. For each entry in bundle's `external_standards_mapping[]`, parse `standard_id` prefix.
+5. Use the applicable requirements from the build's per-surface evidence.
 6. Look up current version from `standards[prefix].current_version`. If `status != "active"`, preprocessor refuses → factory emits `audit_incomplete`.
 7. Load standard's `manifest.json` and cache `standard_claim_policy` for the standard.
 8. Load requirement files: `standards/{prefix-lowercased}/v{version}/requirements/{standard_id}.json`.

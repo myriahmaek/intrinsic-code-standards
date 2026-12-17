@@ -66,27 +66,6 @@
       "promoted_to_active_date": "2026-05-10"
     },
     {
-      "auditor_id": "bundle_coherence_auditor",
-      "prompt_file": "prompts/bundle-coherence-auditor-prompt.md",
-      "domain": "post-Reaper bundle coherence + Receipt section integrity",
-      "status": "active",
-      "promoted_to_active_date": "2026-05-26"
-    },
-    {
-      "auditor_id": "build_integrity_auditor",
-      "prompt_file": "prompts/build-integrity-auditor-prompt.md",
-      "domain": "post-Reaper build system completeness + dead code",
-      "status": "active",
-      "promoted_to_active_date": "2026-05-26"
-    },
-    {
-      "auditor_id": "external_standards_mapping_auditor",
-      "prompt_file": "prompts/external-standards-mapping-auditor-prompt.md",
-      "domain": "post-Reaper external standards mapping verification",
-      "status": "active",
-      "promoted_to_active_date": "2026-05-26"
-    },
-    {
       "auditor_id": "cross_file_consistency_auditor",
       "prompt_file": "prompts/cross-file-consistency-auditor-prompt.md",
       "domain": "post-Reaper cross-file contradiction detection",

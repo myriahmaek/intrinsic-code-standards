@@ -123,7 +123,6 @@
     ],
     "auditor_consumers": [
       "file_standards_auditor",
-      "external_standards_mapping_auditor",
       "reaper-mobile",
       "reaper-dependencies"
     ]
