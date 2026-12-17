@@ -547,7 +547,7 @@ Root-level file tracking the whole corpus state.
 7. Load standard's `manifest.json` and cache `standard_claim_policy` for the standard.
 8. Load requirement files: `standards/{prefix-lowercased}/v{version}/requirements/{standard_id}.json`.
 9. Evaluate `applicability.conditions[]` deterministically against the bundle blueprint. Inapplicable requirements skipped with `not_applicable`.
-10. For applicable requirements, extract relevant fields and feed into External Standards Mapping Auditor's input.
+10. For applicable requirements, use the registered consumers in the requirement file.
 11. After auditor runs, Python aggregator computes effective forbidden_claims via three-level inheritance and enforces deterministically on scoped fields per §5.
 12. Record corpus_version, policy_version, and standard_claim_policy versions in Receipt's standards manifest preprocessor output.
 
