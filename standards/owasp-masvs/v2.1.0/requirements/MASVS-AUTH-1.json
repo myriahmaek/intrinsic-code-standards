@@ -31,7 +31,7 @@
   "source_integrity": {
     "source_artifact_sha256": "93d48b6bf8595ad097c82a16faa03229922cbc88e3dc7e8db4fbe45ffc247d21",
     "transcription_input_sha256": "93d48b6bf8595ad097c82a16faa03229922cbc88e3dc7e8db4fbe45ffc247d21",
-    "requirement_file_sha256": "8c9c7a0f34c3420013a11e0a3a2adfeaf21a5907a0cfc7987e010efa10993191"
+    "requirement_file_sha256": "5fd34e77dbfe7403878c2ac0f090210bc5d4f281419972c003a9b3e0101500e7"
   },
 
   "applicability": {
@@ -128,8 +128,7 @@
     ],
     "auditor_consumers": [
       "file_standards_auditor",
-      "reaper-auth",
-      "reaper-secrets"
+      "reaper-security"
     ]
   },
 

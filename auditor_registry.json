@@ -1,6 +1,6 @@
 {
-  "registry_version": "v0.1.0",
-  "registry_updated_date": "2026-05-19",
+  "registry_version": "v0.1.1",
+  "registry_updated_date": "2026-12-17",
   "registered_auditors": [
     {
       "auditor_id": "file_standards_auditor",
@@ -10,53 +10,11 @@
       "promoted_to_active_date": "2026-05-09"
     },
     {
-      "auditor_id": "reaper-auth",
-      "prompt_file": "prompts/reaper-auth-prompt.md",
-      "domain": "adversarial audit of authentication and authorization",
+      "auditor_id": "reaper-security",
+      "prompt_file": "prompts/reaper-security-prompt.md",
+      "domain": "cross-file sign-in or step-up bypass, biometric fallback, validation bypass, secret leakage, unintended personal data transfers and consent before collection, plus misuse of approved primitives in coder-written cryptography",
       "status": "active",
-      "promoted_to_active_date": "2026-05-10"
-    },
-    {
-      "auditor_id": "reaper-privacy",
-      "prompt_file": "prompts/reaper-privacy-prompt.md",
-      "domain": "adversarial audit of privacy, data handling, and PII",
-      "status": "active",
-      "promoted_to_active_date": "2026-05-10"
-    },
-    {
-      "auditor_id": "reaper-secrets",
-      "prompt_file": "prompts/reaper-secrets-prompt.md",
-      "domain": "adversarial audit of secret handling and key management",
-      "status": "active",
-      "promoted_to_active_date": "2026-05-10"
-    },
-    {
-      "auditor_id": "reaper-mobile",
-      "prompt_file": "prompts/reaper-mobile-prompt.md",
-      "domain": "adversarial audit of mobile platform attack surface",
-      "status": "active",
-      "promoted_to_active_date": "2026-05-10"
-    },
-    {
-      "auditor_id": "reaper-input",
-      "prompt_file": "prompts/reaper-input-prompt.md",
-      "domain": "adversarial audit of input validation and untrusted data",
-      "status": "active",
-      "promoted_to_active_date": "2026-05-10"
-    },
-    {
-      "auditor_id": "reaper-dependencies",
-      "prompt_file": "prompts/reaper-dependencies-prompt.md",
-      "domain": "adversarial audit of third-party dependencies",
-      "status": "active",
-      "promoted_to_active_date": "2026-05-10"
-    },
-    {
-      "auditor_id": "reaper-crypto",
-      "prompt_file": "prompts/reaper-crypto-prompt.md",
-      "domain": "adversarial audit of cryptographic primitives",
-      "status": "active",
-      "promoted_to_active_date": "2026-05-10"
+      "promoted_to_active_date": "2026-12-17"
     },
     {
       "auditor_id": "reaper-compliance",

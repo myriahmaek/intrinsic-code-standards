@@ -390,86 +390,9 @@ Model-internal thinking, run logs, debug output, and any field NOT in `enforceme
 
 ## 6. `auditor_registry.json`
 
-Top-level corpus file. Canonical list of every registered auditor that may appear in `intrinsic_mapping.auditor_consumers`.
+The [registry](auditor_registry.json) (v0.1.1) identifies the reviewers that can appear in `intrinsic_mapping.auditor_consumers`. A registered prompt is available to the factory. The governing Standard selects the active roster for each lane. Banking runs `reaper-security` and leaves `reaper-compliance` dormant.
 
-```json
-{
-  "registry_version": "v0.1.0",
-  "registry_updated_date": "2026-05-19",
-  "registered_auditors": [
-    {
-      "auditor_id": "file_standards_auditor",
-      "prompt_file": "prompts/file-standards-auditor-prompt.md",
-      "domain": "per-file constitutional trace + forbidden primitive scan",
-      "status": "active",
-      "promoted_to_active_date": "2026-05-09"
-    },
-    {
-      "auditor_id": "reaper-auth",
-      "prompt_file": "prompts/reaper-auth-prompt.md",
-      "domain": "adversarial audit of authentication and authorization",
-      "status": "active",
-      "promoted_to_active_date": "2026-05-10"
-    },
-    {
-      "auditor_id": "reaper-privacy",
-      "prompt_file": "prompts/reaper-privacy-prompt.md",
-      "domain": "adversarial audit of privacy, data handling, and PII",
-      "status": "active",
-      "promoted_to_active_date": "2026-05-10"
-    },
-    {
-      "auditor_id": "reaper-secrets",
-      "prompt_file": "prompts/reaper-secrets-prompt.md",
-      "domain": "adversarial audit of secret handling and key management",
-      "status": "active",
-      "promoted_to_active_date": "2026-05-10"
-    },
-    {
-      "auditor_id": "reaper-mobile",
-      "prompt_file": "prompts/reaper-mobile-prompt.md",
-      "domain": "adversarial audit of mobile platform attack surface",
-      "status": "active",
-      "promoted_to_active_date": "2026-05-10"
-    },
-    {
-      "auditor_id": "reaper-input",
-      "prompt_file": "prompts/reaper-input-prompt.md",
-      "domain": "adversarial audit of input validation and untrusted data",
-      "status": "active",
-      "promoted_to_active_date": "2026-05-10"
-    },
-    {
-      "auditor_id": "reaper-dependencies",
-      "prompt_file": "prompts/reaper-dependencies-prompt.md",
-      "domain": "adversarial audit of third-party dependencies",
-      "status": "active",
-      "promoted_to_active_date": "2026-05-10"
-    },
-    {
-      "auditor_id": "reaper-crypto",
-      "prompt_file": "prompts/reaper-crypto-prompt.md",
-      "domain": "adversarial audit of cryptographic primitives",
-      "status": "active",
-      "promoted_to_active_date": "2026-05-10"
-    },
-    {
-      "auditor_id": "reaper-compliance",
-      "prompt_file": "prompts/reaper-compliance-prompt.md",
-      "domain": "adversarial audit of regulatory compliance posture",
-      "status": "active",
-      "promoted_to_active_date": "2026-05-10"
-    },
-    {
-      "auditor_id": "cross_file_consistency_auditor",
-      "prompt_file": "prompts/cross-file-consistency-auditor-v0-1-prompt.md",
-      "domain": "post-Reaper cross-file contradiction detection",
-      "status": "planned",
-      "planned_since_date": "2026-05-19"
-    }
-  ]
-}
-```
+Security traces sign-in and step-up bypasses, biometric fallback, validation bypass, secrets reaching logs, caches or pasteboards, personal data reaching unintended recipients, and consent before collection across files. Its only single-file check is misuse of an approved primitive in coder-written cryptography. A consumer entry identifies relevant evidence. It grants no control credit by itself.
 
 **Status values:**
 - `active` — auditor exists in production prompts directory. Includes `promoted_to_active_date`.
@@ -482,51 +405,7 @@ Founder owns the registry; new auditor shipped → registry updated in same comm
 
 ## 7. `corpus_version.json`
 
-Root-level file tracking the whole corpus state.
-
-```json
-{
-  "corpus_version": "v0.1.0",
-  "corpus_version_date": "2026-05-19",
-  "blueprint_schema_version": "1.0",
-  "blueprint_schema_path": "orchestrator/schemas/blueprint.schema.json",
-  "constitution_mapping_file_locator": {
-    "path_in_main_repo": "mappings/constitution_to_external_standards.json",
-    "expected_mapping_file_version": "1.1",
-    "expected_constitution_version": "0.4",
-    "main_repo_visibility": "private",
-    "external_auditor_access_note": "Mapping file lives in the private factory repo. External auditors verifying a Receipt may request the mapping file at the corpus commit hash from the founder via support@beforrealmedia.com; verify against the corpus version's expected_mapping_file_version field."
-  },
-  "standards": {
-    "MASVS": {
-      "status": "not_transcribed",
-      "current_version": null,
-      "verified_at": null,
-      "reason": "Pending Round 1 corpus authoring"
-    },
-    "NIST-800-63": {
-      "status": "not_transcribed",
-      "current_version": null,
-      "verified_at": null,
-      "reason": "Pending Round 1 corpus authoring; founder must verify current published revision"
-    },
-    "PCI-DSS": {
-      "status": "not_transcribed",
-      "current_version": null,
-      "verified_at": null,
-      "reason": "Planned standard; not in the corpus yet"
-    },
-    "HIPAA": {
-      "status": "not_transcribed",
-      "current_version": null,
-      "verified_at": null,
-      "reason": "Planned standard; not in the corpus yet"
-    }
-  },
-  "review_cadence_days": 90,
-  "next_review_due": "2026-08-17"
-}
-```
+[Corpus v0.2.1](corpus_version.json) pairs MASVS 2.1.0 with Constitution 4.0 and mapping 4.0. The reviewer assignments changed. The underlying requirements and control mappings are unchanged.
 
 **`blueprint_schema_version` rule:** at corpus load, every requirement's `applicability.conditions[].field` is validated against the schema at `blueprint_schema_path` for the pinned version. Invalid path → load fails.
 
@@ -547,7 +426,7 @@ Root-level file tracking the whole corpus state.
 7. Load standard's `manifest.json` and cache `standard_claim_policy` for the standard.
 8. Load requirement files: `standards/{prefix-lowercased}/v{version}/requirements/{standard_id}.json`.
 9. Evaluate `applicability.conditions[]` deterministically against the bundle blueprint. Inapplicable requirements skipped with `not_applicable`.
-10. For applicable requirements, use the registered consumers in the requirement file.
+10. For applicable requirements, use only registered consumers assigned to this review by the governing Standard.
 11. After auditor runs, Python aggregator computes effective forbidden_claims via three-level inheritance and enforces deterministically on scoped fields per §5.
 12. Record corpus_version, policy_version, and standard_claim_policy versions in Receipt's standards manifest preprocessor output.
 
@@ -582,7 +461,7 @@ At every corpus load (factory init OR external auditor verification), the loader
 
 **LOAD-7: Lifecycle status consistency.** Status `superseded` requires non-empty `superseded_by`. Status `active` requires empty `superseded_by`. Status `withdrawn` requires non-null `withdrawn_date`. Inconsistent → fail.
 
-**LOAD-8: Source integrity hashes.** `source_integrity.requirement_file_sha256` must match actual file content hash (excluding the hash field itself). Mismatch → fail.
+**LOAD-8: Source integrity hashes.** `source_integrity.requirement_file_sha256` must match the SHA-256 of the UTF-8 file with LF line endings and only the hash value replaced by `null`. Mismatch → fail.
 
 **LOAD-9: Manifest consistency.** Every `manifest.json` `requirement_ids[]` entry must correspond to an actual file in `requirements/`. Phantom IDs → fail. Files in `requirements/` not listed in manifest → fail.
 
@@ -646,7 +525,7 @@ Every 90 days:
 
 Every new auditor shipped → `auditor_registry.json` updated in same commit as the prompt file. Status `planned` only for auditors whose design is locked but implementation hasn't shipped. Once shipped, status → `active` with `promoted_to_active_date` set.
 
-Deprecated auditors stay in registry with `deprecated` status for historical Receipt verification.
+Verify historical Receipts against the registry at their pinned corpus commit.
 
 ### 10.5 Source correction policy
 
